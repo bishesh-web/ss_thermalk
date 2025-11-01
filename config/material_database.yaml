@@ -1,0 +1,31 @@
+# Database of common material properties for reference
+
+materials:
+  copper:
+    thermal_conductivity: 400
+    density: 8960
+    specific_heat: 385
+    
+  aluminum:
+    thermal_conductivity: 237
+    density: 2700
+    specific_heat: 897
+    
+  stainless_steel_304:
+    thermal_conductivity: 16.2
+    density: 8000
+    specific_heat: 500
+    
+  thermal_paste:
+    thermal_conductivity: 3.5
+    resistance_typical: 2.0e-5  # K-m^2/W
+    
+  alumina_ceramic:
+    thermal_conductivity: 30
+    density: 3900
+    specific_heat: 880
+    
+  silicon_carbide:
+    thermal_conductivity: 120
+    density: 3210
+    specific_heat: 750

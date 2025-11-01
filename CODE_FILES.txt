@@ -1,0 +1,69 @@
+THERMAL MCMC - CODE FILES MANIFEST
+===================================
+
+This project requires the following Python files to be populated with code.
+The full code for each file was provided in the conversation.
+
+CRITICAL FILES TO POPULATE:
+---------------------------
+
+1. src/data_processing.py (~250 lines)
+   - DataProcessor class
+   - CSV loading, cleaning, timestamp conversion
+   - load_and_process_data() function
+
+2. src/steady_state.py (~300 lines)
+   - SteadyStateEstimator class
+   - Exponential fit for steady-state detection
+   - estimate_steady_state_temperatures() function
+
+3. src/thermal_model.py (~150 lines)
+   - ThermalModel class
+   - Forward thermal conduction model
+   - Energy balance calculations
+
+4. src/mcmc_sampler.py (~250 lines)
+   - MCMCSampler class
+   - PyMC model building
+   - NUTS sampling implementation
+
+5. src/visualization.py (~450 lines)
+   - ReportGenerator class
+   - Plotting functions
+   - HTML report generation
+
+6. main.py (~150 lines)
+   - Main execution script
+   - Command-line interface
+   - Complete workflow orchestration
+
+7. scripts/generate_example_data.py (~100 lines)
+   - Synthetic data generation
+   - For testing and examples
+
+OPTIONAL BUT RECOMMENDED:
+------------------------
+
+8. tests/test_data_processing.py
+9. tests/test_steady_state.py
+10. tests/test_thermal_model.py
+11. scripts/batch_process.py
+12. scripts/realtime_monitor.py
+13. scripts/sensitivity_analysis.py
+14. scripts/material_lookup.py
+
+HOW TO GET THE FULL CODE:
+-------------------------
+
+Option 1: Copy from the conversation history above
+Option 2: Request the individual file contents
+Option 3: The files are provided in the context of our conversation
+
+VERIFICATION:
+------------
+After copying the code, run:
+  python -m py_compile src/*.py
+  python -m py_compile main.py
+
+This will check for syntax errors.
+

@@ -1,0 +1,115 @@
+# Thermal MCMC Configuration File
+# All units in SI (meters, Kelvin, Watts, W/m-K)
+
+# Data files
+data:
+  input_csv: "data/raw/thermal_test_data_realistic.csv"
+  output_dir: "outputs/"
+  
+  # CSV column mapping
+  columns:
+    time: "timestamp"  # Will be converted to seconds from start
+    heater_power: "heater_W"
+    rtd_top_1: "RTD_Top_1_C"
+    rtd_top_2: "RTD_Top_2_C"
+    rtd_bot_1: "RTD_Bot_1_C"
+    rtd_bot_2: "RTD_Bot_2_C"
+    rtd_coupon: "RTD_Coupon_C"
+    coldplate_temp: "Coldplate_C"  # Optional, can be constant
+
+# Material properties
+materials:
+  spreader:
+    name: "Copper Spreader"
+    thermal_conductivity: 160  # W/m-K
+    k_uncertainty: 5.0  # W/m-K (±)
+    
+  coupon:
+    name: "Test Coupon"
+    thickness: 0.003  # meters (3mm)
+    area: 0.0025      # m^2 (50mm x 50mm)
+    density: 8900     # kg/m^3 (for reference, not used in steady-state)
+    
+# Fixture geometry
+geometry:
+  spreader:
+    thickness: 0.010  # meters
+    area: 0.0025      # m^2
+  
+  rtd_spacing:
+    top_plane: 0.010   # meters (10mm between top RTDs)
+    bot_plane: 0.010   # meters (10mm between bot RTDs)
+
+# Heater (can be overridden by CSV data)
+heater:
+  nominal_power: 50.0  # Watts
+  use_csv_power: true  # If true, use power from CSV
+
+# Cold plate
+coldplate:
+  temperature: 293.15  # Kelvin (20°C)
+  use_csv_temp: false  # If true, use temperature from CSV
+
+# Steady-state detection
+steady_state:
+  method: "exponential_fit"  # Options: "exponential_fit", "simple_average"
+  
+  # Criteria for detecting approach to steady-state
+  detection:
+    min_time: 1800  # seconds (30 min minimum before checking)
+    window_minutes: 5  # rolling window for stability check
+    drift_threshold: 0.05  # °C/min maximum drift
+    std_threshold: 0.1  # °C maximum standard deviation
+    
+  # Exponential fit parameters
+  fit:
+    fit_window_minutes: 20  # last N minutes to fit
+    min_data_points: 100  # minimum points needed for fit
+    
+# MCMC parameters
+mcmc:
+  sampler: "nuts"  # Options: "metropolis", "nuts"
+  
+  # Sampling parameters
+  n_iterations: 50000
+  n_burn: 10000  # burn-in samples to discard
+  n_chains: 4    # multiple chains for convergence checking
+  
+  # Priors
+  priors:
+    Q_coupon:
+      type: "uniform"
+      min: 0.0
+      max: null  # Will be set to heater_power if null
+      
+    k_coupon:
+      type: "uniform"
+      min: 0.1    # W/m-K
+      max: 500.0  # W/m-K
+
+# Measurement uncertainties (for likelihood)
+uncertainties:
+  rtd_calibration: 0.15  # °C (Class A RTD)
+  rtd_noise: 0.05        # °C (electronic noise)
+  power_measurement: 0.5  # Watts
+
+# Output and visualization
+output:
+  save_processed_data: true
+  save_mcmc_samples: true
+  save_figures: true
+  
+  # Report generation
+  generate_html_report: true
+  report_title: "Thermal Conductivity MCMC Analysis"
+  
+  # Figure settings
+  figures:
+    dpi: 300
+    format: "png"  # png, pdf, svg
+    
+# Convergence diagnostics
+diagnostics:
+  compute_rhat: true
+  compute_ess: true  # Effective sample size
+  thin: 10  # thinning factor for plotting
