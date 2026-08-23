@@ -225,12 +225,12 @@ If you use this code in your research, please cite:
 ```bibtex
 @software{thermal_mcmc,
   title={Thermal MCMC: Bayesian Thermal Conductivity Estimation},
-  author={Your Name},
-  year={2024},
-  url={https://github.com/yourusername/thermal_mcmc}
+  author={Bishesh Baniya},
+  year={2025},
+  url={https://github.com/bishesh-web/ss_thermalk}
 }
 ```
 
 ## Contact
 
-For questions or issues, please open a GitHub issue or contact: your.email@example.com
+For questions or issues, please open a GitHub issue on this repository.
